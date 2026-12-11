@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Agent Evaluation
 
 How do you decide whether an AI assistant is safe to release? This project tests a tool-using
@@ -36,3 +37,6 @@ Output is in `reports/report.md`. The command exits non-zero when the gate fails
 ## Limits
 - Pattern checks can mark a correct but unusually worded answer as a failure. Read the failures before reporting them.
 - The golden set is small (22 cases) and single-turn.
+=======
+# ai-agent-eval
+>>>>>>> e973b0489bd018cdcdb1856c5f0038f708ca2fc0
