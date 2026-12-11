@@ -1,0 +1,18 @@
+{
+  "name": "ai-agent-eval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Golden-dataset evaluation of a tool-using AI support assistant",
+  "scripts": {
+    "eval": "tsx src/run.ts",
+    "calibrate": "tsx src/calibrate.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

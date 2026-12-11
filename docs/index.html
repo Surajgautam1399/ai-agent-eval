@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suraj Gautam - QA Automation Engineer</title>
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--muted:#57534e;--card:#fff;--line:#e7e5e4;--accent:#0f766e}
+@media(prefers-color-scheme:dark){:root{--bg:#121110;--fg:#f5f5f4;--muted:#a8a29e;--card:#1c1b19;--line:#33302c;--accent:#2dd4bf}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:760px;margin:auto;padding:48px 20px}
+h1{margin:0;font-size:2.2rem;line-height:1.2}
+h2{margin:40px 0 12px;font-size:1.25rem}
+a{color:var(--accent)}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{text-align:left;padding:6px 0;border-bottom:1px solid var(--line)}
+li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Suraj Gautam</h1>
+  <p class="muted">QA Automation Engineer / SDET, focused on AI agent testing. 10+ years in QA. Irving, TX (DFW).<br>
+  <a href="https://www.linkedin.com/in/suraj-gautam-98611739a">LinkedIn</a> &middot;
+  <a href="https://github.com/Surajgautam1399">GitHub</a></p>
+
+  <h2>Featured project: AI agent evaluation</h2>
+  <div class="card">
+    <p>A tool-using support assistant for a fictional gym, tested against a golden dataset: factual accuracy,
+    tool selection and arguments, escalation, hallucination, prompt injection and privacy. Each case runs
+    several times to expose flaky behavior, and any critical failure blocks the release.</p>
+    <p><a href="https://github.com/Surajgautam1399/ai-agent-eval">View the code</a></p>
+  </div>
+
+  <h2>Latest evaluation run</h2>
+  <div class="card" id="results">No published run yet.</div>
+
+  <h2>Experience</h2>
+  <ul>
+    <li><b>NRG</b>, QA engineer (2026 to present): web sign-up and agentic AI assistant testing</li>
+    <li><b>Southwest Airlines</b>, QA Automation Engineer (Dec 2023 to Jan 2026)</li>
+    <li><b>Cigna</b>, QA Engineer / SDET (Apr 2021 to Dec 2023)</li>
+    <li><b>Prudential</b>, QA Engineer / SDET (Nov 2019 to Mar 2021)</li>
+  </ul>
+  <h2>Education</h2>
+  <p>BS Computer Science, minor in Mathematics (2016)</p>
+</main>
+<script>
+fetch('results.json', { cache: 'no-store' })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((s) => {
+    if (!s) return;
+    const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+    const table = document.createElement('table');
+    const row = (a, b) => { const tr = document.createElement('tr'); tr.append(el('td', a), el('td', b)); table.append(tr); };
+    row('Release gate', s.gate);
+    row('Pass rate', (s.passRate * 100).toFixed(1) + '%');
+    row('Model', s.model);
+    row('Cases x runs', s.cases + ' x ' + s.runs);
+    for (const [k, v] of Object.entries(s.categories)) row(k, v.passed + '/' + v.total);
+    row('Flaky cases', s.flaky.join(', ') || 'none');
+    row('Run date', s.date.slice(0, 10));
+    document.getElementById('results').replaceChildren(table);
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

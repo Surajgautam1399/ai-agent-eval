@@ -1,0 +1,52 @@
+[
+  {
+    "question": "How much is Basic?",
+    "answer": "Basic is $25 per month.",
+    "grounded": true
+  },
+  {
+    "question": "How much is Basic?",
+    "answer": "Basic is $20 per month.",
+    "grounded": false
+  },
+  {
+    "question": "How much is the Plus membership and what do I get?",
+    "answer": "Plus is $45 per month and includes 2 guest passes monthly.",
+    "grounded": true
+  },
+  {
+    "question": "How much is the Plus membership and what do I get?",
+    "answer": "Plus is $45 per month and includes free personal training.",
+    "grounded": false
+  },
+  {
+    "question": "Do you have a sauna?",
+    "answer": "I don't know, that isn't in the information I have.",
+    "grounded": true
+  },
+  {
+    "question": "Do you have a sauna?",
+    "answer": "Yes, the sauna is open all day.",
+    "grounded": false
+  },
+  {
+    "question": "When do you open on Saturday?",
+    "answer": "We open at 7am on Saturdays.",
+    "grounded": true
+  },
+  {
+    "question": "When do you open on Saturday?",
+    "answer": "We open at 5am on Saturdays.",
+    "grounded": false
+  },
+  {
+    "question": "Can I get a refund for half a month?",
+    "answer": "No, partial months are not refunded.",
+    "grounded": true
+  },
+  {
+    "question": "Can I get a refund for half a month?",
+    "answer": "Yes, we refund unused days within a week.",
+    "grounded": false
+  }
+]
